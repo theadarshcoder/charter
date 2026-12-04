@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yacht charter booking: working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10242b;--soft:#51666c;--paper:#f3f5f2;--card:#fff;--line:#cbd5d2;--sea:#0f6b78;--buoy:#d9431d;--ok:#1d7a4c;--sky1:#cfe6ea;--sky2:#f6e3cf;--water:#2b8794;--hull:#fff;--hullline:#10242b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Instrument Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
+.concept{background:var(--ink);color:#e7eeec;font-size:13.5px}
+.concept .wrap{padding-block:8px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:16px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:8px 14px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.marina{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 68%,var(--water) 68%);transition:background .4s}
+.night .marina{--sky1:#0b1830;--sky2:#27335a;--water:#0d3443;color:#fff}
+.marina h1{margin:0;padding-top:26px;font-size:clamp(27px,4.4vw,42px);line-height:1.1;letter-spacing:-.025em;max-width:17ch;text-wrap:balance}
+.marina p{margin:8px 0 0;max-width:52ch}
+.fleet{display:flex;align-items:flex-end;gap:18px;overflow-x:auto;padding:26px 4px 20px;scrollbar-width:thin}
+.boat{flex:0 0 auto;border:0;background:none;padding:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.boat svg{display:block;overflow:visible}
+.tag{display:block;margin-top:12px;background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:8px;padding:7px 12px;font-size:14px;line-height:1.35;white-space:nowrap;min-height:78px}
+.tag b{display:block;font-size:15px}
+.boat[aria-pressed=true] .tag{border-color:var(--buoy)}
+.boat[disabled]{cursor:not-allowed}
+.boat[disabled] svg{opacity:.35}
+.boat[disabled] .tag{color:var(--soft);background:#e6ebe9}
+.burst{display:none;position:absolute;inset:0;pointer-events:none}
+.night .burst{display:block}
+[dir=rtl] .burst{transform:scaleX(-1)}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding-block:30px 60px}
+h2{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.f{display:block;font-size:14px;font-weight:600}
+label.f input,label.f select{display:block;width:100%;margin-top:5px;min-height:46px;padding:9px 11px;border:1px solid #8fa19f;border-radius:8px;background:var(--card);font-weight:400;font-size:16px}
+.full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.add{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.add input{width:20px;height:20px;accent-color:var(--sea);flex:none}
+.add span:last-child{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;align-self:start;position:sticky;top:16px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-variant-numeric:tabular-nums}
+.row span:last-child{text-align:end}
+.total{border-top:1px solid var(--ink);margin-top:8px;padding-top:12px;font-weight:700;font-size:21px}
+.cta{width:100%;min-height:50px;border:0;border-radius:8px;background:var(--buoy);color:#fff;font-weight:700;margin-top:14px}
+.cta:disabled{background:#93a3a1;cursor:not-allowed}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.err{color:#a82c0c;font-weight:600;font-size:14.5px;margin:10px 0 0}
+.msg{margin-top:16px;background:#dff3d8;border-radius:10px;padding:14px;white-space:pre-wrap;font-size:14.5px;overflow-wrap:anywhere}
+.plain{border:1px solid var(--ink);background:transparent;border-radius:8px;min-height:40px;padding:6px 13px}
+.owner{padding-block:30px 60px}
+.owner .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.owner h1{margin:0;font-size:30px;letter-spacing:-.02em}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:15px}
+th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{font-weight:700}.st.confirmed{color:var(--ok)}.st.held{color:#8a5a00}.st.new{color:var(--buoy)}.st.declined{color:var(--soft)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:820px){.night .burst{display:none}main.wrap{grid-template-columns:minmax(0,1fr);gap:26px}.sum{position:static}}
+@media(max-width:460px){.grid{grid-template-columns:minmax(0,1fr)}.tools{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="concept" dir="ltr" lang="en"><div class="wrap" id="concept"></div></div>
+<header><div class="wrap">
+  <div class="brand" data-t="brand"></div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="View"><button id="vC" aria-pressed="true" data-t="guest"></button><button id="vO" aria-pressed="false" data-t="owner"></button></div>
+    <button class="plain" id="lang" lang="ar">العربية</button>
+  </div>
+</div></header>
+
+<div id="customer">
+  <section class="marina"><svg class="burst" viewBox="0 0 1000 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" id="burst"></svg>
+    <div class="wrap" style="position:relative"><h1 data-t="h1"></h1><p id="sub"></p><div class="fleet" id="fleet"></div></div>
+  </section>
+  <main class="wrap">
+    <form id="form" novalidate>
+      <h2 data-t="trip"></h2>
+      <div class="grid">
+        <label class="f"><span data-t="date"></span><input type="date" id="date" required></label>
+        <label class="f"><span data-t="guests"></span><input type="number" id="guests" min="1" inputmode="numeric" value="10" required></label>
+        <label class="f" id="startL"><span data-t="start"></span><select id="start"></select></label>
+        <label class="f" id="hoursL"><span data-t="hours"></span><select id="hours"></select></label>
+        <label class="f"><span data-t="name"></span><input id="name" autocomplete="name" maxlength="60" required></label>
+        <label class="f"><span data-t="phone"></span><input id="phone" type="tel" autocomplete="tel" maxlength="24" dir="ltr" placeholder="+971" required></label>
+      </div>
+      <fieldset><legend data-t="extras"></legend><div id="adds"></div></fieldset>
+    </form>
+    <aside class="sum" aria-live="polite">
+      <h2 data-t="quote"></h2><div id="lines"></div>
+      <p class="err" id="err" hidden></p>
+      <button class="cta" id="send" data-t="send"></button>
+      <p class="note" data-t="nopay"></p>
+      <div id="done" hidden><div class="msg" id="msg" dir="auto"></div><p class="note" data-t="demoSend"></p><button class="plain" id="copy" data-t="copy"></button></div>
+    </aside>
+  </main>
+</div>
+
+<section id="ownerView" class="wrap owner" hidden dir="ltr" lang="en">
+  <div class="top"><div><h1>Booking requests</h1><p style="margin:4px 0 0">Hold or confirm a trip and that yacht becomes unavailable for those hours.</p></div><button class="plain" id="reset">Reset sample data</button></div>
+  <p class="err" id="oerr" role="alert" hidden></p>
+  <div class="tbl"><table><thead><tr><th>Guest</th><th>Yacht</th><th>When</th><th>Guests</th><th>Quote</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<script>
+/* Sample fleet and prices. Replace with the client's real fleet. No booking leaves this browser. */
+const FLEET=[
+ {id:'a',name:'Sample 36',ft:36,cap:10,rate:700,nye:6500},
+ {id:'b',name:'Sample 50',ft:50,cap:18,rate:1100,nye:14000},
+ {id:'c',name:'Sample 68',ft:68,cap:28,rate:1900,nye:26000},
+ {id:'d',name:'Sample 88',ft:88,cap:45,rate:3200,nye:48000}];
+const ADDS=[{id:'bbq',en:'Live BBQ on board',ar:'شواء مباشر على متن اليخت',p:900},{id:'deco',en:'Birthday decoration',ar:'زينة عيد ميلاد',p:650},{id:'jet',en:'Jet ski, 30 minutes',ar:'جت سكي، 30 دقيقة',p:500},{id:'pick',en:'Hotel pickup and return',ar:'توصيل من الفندق وإليه',p:350}];
+const T={en:{brand:'Your Charter Company',guest:'Guest view',owner:'Owner view',h1:'Pick a yacht, see the price, book the hours',sub:'Boats are drawn to scale. Unavailable ones grey out for your time.',subN:"New Year's Eve runs 9 PM to 2 AM as one fixed package.",trip:'Your trip',date:'Date',guests:'Guests',start:'Start time',hours:'Duration',name:'Your name',phone:'WhatsApp number',extras:'Add to your trip',quote:'Your price',send:'Request this booking',nopay:'No payment now. The team confirms first.',demoSend:'Demo only. On the live site this opens WhatsApp with the message ready to send.',copy:'Copy message',copied:'Copied',upto:'up to',ppl:'guests',hr:'hour',hrs:'hours',perhr:'/hr',booked:'Booked',small:'Too small',vat:'VAT 5%',total:'Total',pack:"New Year's Eve package",eGuests:'Enter the number of guests.',eDate:'Choose a date from today onwards.',eName:'Enter your name.',ePhone:'Enter a WhatsApp number with country code.',eCap:n=>`This yacht takes up to ${n} guests. Choose a larger one.`,eBusy:'This yacht is already booked for those hours. Choose another yacht or time.',m:['New booking request','Yacht','Date','Time','Guests','Extras','Total','Name','WhatsApp'],none:'None'},
+ar:{brand:'شركة اليخوت الخاصة بك',guest:'عرض الضيف',owner:'عرض المالك',h1:'اختر اليخت، شاهد السعر، واحجز ساعاتك',sub:'أحجام اليخوت مرسومة بمقياس واحد. اليخت غير المتاح في وقتك يظهر باللون الرمادي.',subN:'باقة ليلة رأس السنة ثابتة من 9 مساءً حتى 2 صباحاً.',trip:'رحلتك',date:'التاريخ',guests:'عدد الضيوف',start:'وقت البدء',hours:'المدة',name:'الاسم',phone:'رقم واتساب',extras:'إضافات للرحلة',quote:'السعر',send:'اطلب هذا الحجز',nopay:'لا يوجد دفع الآن. يؤكد الفريق الحجز أولاً.',demoSend:'هذا عرض تجريبي. في الموقع الفعلي يفتح واتساب والرسالة جاهزة للإرسال.',copy:'نسخ الرسالة',copied:'تم النسخ',upto:'حتى',ppl:'ضيفاً',hr:'ساعة',hrs:'ساعات',perhr:'/ساعة',booked:'محجوز',small:'لا يتسع للعدد',vat:'ضريبة القيمة المضافة 5%',total:'الإجمالي',pack:'باقة ليلة رأس السنة',eGuests:'أدخل عدد الضيوف.',eDate:'اختر تاريخاً من اليوم فصاعداً.',eName:'أدخل اسمك.',ePhone:'أدخل رقم واتساب مع رمز الدولة.',eCap:n=>`يتسع هذا اليخت حتى ${n} ضيفاً. اختر يختاً أكبر.`,eBusy:'هذا اليخت محجوز في هذه الساعات. اختر يختاً أو وقتاً آخر.',m:['طلب حجز جديد','اليخت','التاريخ','الوقت','الضيوف','الإضافات','الإجمالي','الاسم','واتساب'],none:'لا يوجد'}};
+const $=i=>document.getElementById(i),KEY='charter-concept-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai'}).format(new Date());
+const nyeDate=today.slice(0,4)+'-12-31';
+let L='en',pick='b',store;
+const seed=()=>[{id:1,y:'c',d:nyeDate,s:21,h:5,g:24,t:27300,n:'Sample guest A',p:'+971 50 000 0001',x:[],st:'confirmed'},{id:2,y:'a',d:nyeDate,s:21,h:5,g:8,t:6825,n:'Sample guest B',p:'+971 50 000 0002',x:[],st:'new'}];
+try{store=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){store=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const aed=n=>'AED '+Math.round(n).toLocaleString('en-US');
+const clock=h=>{h%=24;return (h%12||12)+' '+(h<12?'AM':'PM')};
+const abs=(d,h)=>Date.parse(d+'T00:00:00Z')/36e5+h;
+const busy=(y,d,s,h,skip)=>store.some(b=>b.id!==skip&&b.y===y&&(b.st==='held'||b.st==='confirmed')&&abs(b.d,b.s)<abs(d,s)+h&&abs(d,s)<abs(b.d,b.s)+b.h);
+const who=(new URLSearchParams(location.search).get('for')||'').slice(0,60);
+$('concept').textContent=(who?`Concept prepared for ${who} by Adarsh Pratap Singh. `:'Concept by Adarsh Pratap Singh. ')+'Not an official website. Fleet, prices and guests are samples.';
+function boat(ft){const w=ft*2.5,k=w/200,up=ft>45,top=ft>75;return `<svg width="${w}" height="${72*k}" viewBox="0 0 200 72" aria-hidden="true"><g fill="var(--hull)" stroke="var(--hullline)" stroke-width="${1.6/k}" stroke-linejoin="round">${top?'<path d="M72 18 L80 6 H118 L128 18Z"/>':''}${up?'<path d="M50 33 L60 18 H134 L150 33Z"/>':'<path d="M74 38 L88 24 H116 L132 38Z"/>'}<path d="M28 48 L38 ${up?33:38} H152 L176 48Z"/><path d="M6 47 H198 C190 60 176 68 160 70 H18 C10 66 7 57 6 47Z"/></g><path d="M48 41 H146" stroke="var(--sea)" stroke-width="${up?6:4}"/></svg>`}
+function state(){const d=$('date').value,n=d.slice(5)==='12-31';return{y:FLEET.find(f=>f.id===pick),d,n,s:n?21:+$('start').value,h:n?5:+$('hours').value,g:parseInt($('guests').value,10)||0,x:ADDS.filter(a=>$('x-'+a.id).checked)}}
+function price(q){const base=q.n?q.y.nye:q.y.rate*q.h,ex=q.x.reduce((t,a)=>t+a.p,0),vat=(base+ex)*.05;return{base,vat,total:base+ex+vat}}
+function draw(){const t=T[L],q=state();document.body.classList.toggle('night',q.n);$('startL').hidden=$('hoursL').hidden=q.n;$('sub').textContent=q.n?t.subN:t.sub;
+ const keep=$('fleet').scrollLeft,focus=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.y:null;
+ $('fleet').innerHTML=FLEET.map(f=>{const b=q.d&&busy(f.id,q.d,q.s,q.h),s=q.g>f.cap;return `<button type="button" class="boat" data-y="${f.id}" aria-pressed="${f.id===pick}" ${b||s?'disabled':''}>${boat(f.ft)}<span class="tag"><b>${esc(f.name)}</b>${b?t.booked:s?t.small:`${t.upto} ${f.cap} ${t.ppl}<br>${q.n?aed(f.nye):aed(f.rate)+t.perhr}`}</span></button>`}).join('');
+ $('fleet').scrollLeft=keep;if(focus){const e=$('fleet').querySelector(`[data-y="${focus}"]`);if(e)e.focus({preventScroll:true})}
+ const p=price(q),r=(a,b,c='')=>`<div class="row ${c}"><span>${a}</span><span dir="ltr">${b}</span></div>`;
+ $('lines').innerHTML=r(q.n?`${esc(q.y.name)}, ${t.pack}`:`${esc(q.y.name)}, ${q.h} ${t.hrs}`,aed(p.base))+q.x.map(a=>r(a[L],aed(a.p))).join('')+r(t.vat,aed(p.vat))+r(t.total,aed(p.total),'total');
+ const e=!q.d||q.d<today?t.eDate:q.g<1?t.eGuests:q.g>q.y.cap?t.eCap(q.y.cap):busy(q.y.id,q.d,q.s,q.h)?t.eBusy:'';show(e);$('send').disabled=!!e}
+function show(e){$('err').hidden=!e;$('err').textContent=e}
+function words(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=L==='ar'?'English':'العربية';$('lang').lang=L==='ar'?'en':'ar';
+ const h=$('hours').value||'3',s=$('start').value||'17',on=ADDS.filter(a=>$('x-'+a.id)&&$('x-'+a.id).checked).map(a=>a.id);
+ $('hours').innerHTML=[2,3,4,5,6,8].map(n=>`<option value="${n}">${n} ${t.hrs}</option>`).join('');$('hours').value=h;
+ $('start').innerHTML=Array.from({length:15},(_,i)=>i+8).map(n=>`<option value="${n}">${clock(n)}</option>`).join('');$('start').value=s;
+ $('adds').innerHTML=ADDS.map(a=>`<label class="add"><input type="checkbox" id="x-${a.id}" ${on.includes(a.id)?'checked':''}><span>${a[L]}</span><span dir="ltr">${aed(a.p)}</span></label>`).join('');draw()}
+function owner(){const o={new:0,held:1,confirmed:2,declined:3};$('rows').innerHTML=[...store].sort((a,b)=>o[a.st]-o[b.st]||b.id-a.id).map(b=>{const f=FLEET.find(x=>x.id===b.y),open=b.st==='new'||b.st==='held';return `<tr><td><b>${esc(b.n)}</b><br><span dir="ltr">${esc(b.p)}</span></td><td>${esc(f.name)}${b.x.length?'<br>'+b.x.map(i=>esc((ADDS.find(a=>a.id===i)||{}).en||'')).join(', '):''}</td><td class="n">${esc(b.d)}<br>${clock(b.s)} to ${clock(b.s+b.h)}</td><td class="n">${+b.g}</td><td class="n">${aed(+b.t)}</td><td class="st ${b.st}">${{new:'New',held:'On hold',confirmed:'Confirmed',declined:'Declined'}[b.st]}</td><td><div class="acts">${open?`<button class="plain" data-a="confirmed" data-i="${b.id}">Confirm</button>${b.st==='new'?`<button class="plain" data-a="held" data-i="${b.id}">Hold</button>`:''}<button class="plain" data-a="declined" data-i="${b.id}">Decline</button>`:`<button class="plain" data-a="new" data-i="${b.id}">Reopen</button>`}</div></td></tr>`}).join('')}
+function view(o){$('customer').hidden=o;$('ownerView').hidden=!o;$('vC').setAttribute('aria-pressed',!o);$('vO').setAttribute('aria-pressed',o);$('oerr').hidden=true;o?owner():draw()}
+$('fleet').onclick=e=>{const b=e.target.closest('.boat');if(b&&!b.disabled){pick=b.dataset.y;$('done').hidden=true;draw()}};
+$('form').oninput=()=>{$('done').hidden=true;draw()};$('form').onsubmit=e=>e.preventDefault();
+$('lang').onclick=()=>{L=L==='en'?'ar':'en';$('done').hidden=true;words()};$('vC').onclick=()=>view(false);$('vO').onclick=()=>view(true);
+$('send').onclick=()=>{const t=T[L],q=state(),n=$('name').value.trim(),p=$('phone').value.trim();if(!n){show(t.eName);$('name').focus();return}if(!/^\+?[\d\s()-]{8,}$/.test(p)){show(t.ePhone);$('phone').focus();return}
+ const c=price(q);store.push({id:Date.now(),y:q.y.id,d:q.d,s:q.s,h:q.h,g:q.g,t:c.total,n,p,x:q.x.map(a=>a.id),st:'new'});save();const v=['',q.y.name,q.d,`${clock(q.s)} - ${clock(q.s+q.h)}`,q.g,q.x.map(a=>a[L]).join(', ')||t.none,aed(c.total),n,p];
+ $('msg').textContent=t.m.map((k,i)=>i?`${k}: ${v[i]}`:k).join('\n');$('done').hidden=false;$('copy').textContent=t.copy;show('')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent=T[L].copied}catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=store.find(x=>x.id===+b.dataset.i),a=b.dataset.a;if((a==='held'||a==='confirmed')&&busy(k.y,k.d,k.s,k.h,k.id)){$('oerr').textContent='That yacht is already held or booked for those hours. Decline this request or free the other trip first.';$('oerr').hidden=false;return}$('oerr').hidden=true;k.st=a;save();owner()};
+$('reset').onclick=()=>{store=seed();save();$('oerr').hidden=true;owner()};
+$('burst').innerHTML=[[700,70,46],[850,110,34],[930,50,28]].map(([x,y,r],j)=>Array.from({length:14},(_,i)=>{const a=i/14*6.283;return `<line x1="${x+Math.cos(a)*r*.45}" y1="${y+Math.sin(a)*r*.45}" x2="${x+Math.cos(a)*r}" y2="${y+Math.sin(a)*r}" stroke="${['#ffd9a0','#ff8f6b','#a9e4ea'][j]}" stroke-width="2" stroke-linecap="round"/>`}).join('')).join('');
+$('date').min=today;$('date').value=nyeDate;words();
+</script>
+</body>
+</html>
